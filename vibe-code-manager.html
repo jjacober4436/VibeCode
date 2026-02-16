@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Code: AI Edition - Event Manager</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+        
+        const ChevronDown = () => (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        );
+        
+        const ChevronUp = () => (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+        );
+        
+        const Calendar = () => (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+        );
+        
+        const Users = () => (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        );
+        
+        const Lightbulb = () => (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="9" y1="18" x2="15" y2="18"></line>
+                <line x1="10" y1="22" x2="14" y2="22"></line>
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+            </svg>
+        );
+        
+        const MessageSquare = () => (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        );
+        
+        const Clock = () => (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+        );
+        
+        const Trophy = () => (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+        );
+
+        const VibeCodeManager = () => {
+          const [activeTab, setActiveTab] = useState('overview');
+          const [expandedProject, setExpandedProject] = useState(null);
+          const [expandedSection, setExpandedSection] = useState(null);
+
+          const sampleProjects = [
+            {
+              id: 1,
+              title: "AI Study Buddy Chatbot",
+              difficulty: "Beginner",
+              description: "Build a simple chatbot that helps students study by answering questions about course material",
+              techStack: ["Claude API", "React", "Basic prompting"],
+              learningGoals: ["Prompt engineering basics", "Simple API integration", "Conversation flow"],
+              estimatedTime: "2-3 hours",
+              quickStart: "Start with a single text input and response display. Focus on crafting good prompts."
+            },
+            {
+              id: 2,
+              title: "Smart Note Summarizer",
+              difficulty: "Beginner",
+              description: "Create a tool that takes text notes and generates concise summaries with key points",
+              techStack: ["Claude API", "Text input", "Basic UI"],
+              learningGoals: ["Text summarization", "Prompt design", "User input handling"],
+              estimatedTime: "2-3 hours",
+              quickStart: "Build a textarea for input and a display area for summaries. Keep it simple!"
+            },
+            {
+              id: 3,
+              title: "Quick Quiz Generator",
+              difficulty: "Beginner",
+              description: "Generate practice quiz questions from any topic or study material",
+              techStack: ["Claude API", "React state", "Interactive UI"],
+              learningGoals: ["Structured outputs", "Interactive experiences", "Educational AI"],
+              estimatedTime: "2.5-3.5 hours",
+              quickStart: "Focus on generating 3-5 questions. Display them nicely with answer checking."
+            },
+            {
+              id: 4,
+              title: "Code Helper Mini-Tool",
+              difficulty: "Intermediate",
+              description: "Build a tool that explains code snippets or helps debug simple errors",
+              techStack: ["Claude API", "Code display", "Multi-turn chat"],
+              learningGoals: ["Technical explanations", "Context handling", "Code formatting"],
+              estimatedTime: "3-4 hours",
+              quickStart: "Start with explaining code first, add debugging as a stretch goal."
+            },
+            {
+              id: 5,
+              title: "Campus Info Assistant",
+              difficulty: "Intermediate",
+              description: "AI assistant that answers questions about campus life, events, and resources",
+              techStack: ["Claude API", "System prompts", "Info structuring"],
+              learningGoals: ["System prompts", "Domain knowledge", "Helpful responses"],
+              estimatedTime: "3-4 hours",
+              quickStart: "Provide Claude with campus info in the system prompt. Keep the dataset small."
+            },
+            {
+              id: 6,
+              title: "Mini Writing Coach",
+              difficulty: "Advanced",
+              description: "Tool that gives feedback on essays, emails, or other writing with improvement suggestions",
+              techStack: ["Claude API", "Text analysis", "Feedback UI"],
+              learningGoals: ["Detailed analysis", "Constructive feedback", "Multi-criteria evaluation"],
+              estimatedTime: "3.5-4 hours",
+              quickStart: "Focus on 2-3 feedback criteria. Display feedback in an organized way."
+            }
+          ];
+
+          const schedule = [
+            {
+              time: "2:00 PM - 2:15 PM",
+              event: "Check-in & Welcome",
+              description: "Arrive, get settled, grab snacks, connect to WiFi"
+            },
+            {
+              time: "2:15 PM - 2:45 PM",
+              event: "Kickoff & AI Workshop",
+              description: "Event overview, quick intro to Claude API, live demo, form teams"
+            },
+            {
+              time: "2:45 PM - 3:00 PM",
+              event: "Team Formation & Planning",
+              description: "Form teams of 2-4, pick projects, get API keys, quick planning"
+            },
+            {
+              time: "3:00 PM - 5:00 PM",
+              event: "Build Time! (Checkpoint at 4:00 PM)",
+              description: "Work on projects, mentors available, quick check-in at midpoint"
+            },
+            {
+              time: "5:00 PM - 5:15 PM",
+              event: "Prep & Polish",
+              description: "Finalize demos, prepare 2-minute presentation"
+            },
+            {
+              time: "5:15 PM - 5:45 PM",
+              event: "Demo Showcase",
+              description: "Each team presents (2 min demo + 1 min Q&A)"
+            },
+            {
+              time: "5:45 PM - 6:00 PM",
+              event: "Wrap-up & Prizes",
+              description: "Awards, group photo, celebration!"
+            }
+          ];
+
+          const managementTips = [
+            {
+              category: "Pre-Event Essentials (1 Week Before)",
+              tips: [
+                "Send email with WiFi password, parking info, and event timing",
+                "Set up Discord/Slack channel for communication",
+                "Prepare API keys (one per team, ready to distribute)",
+                "Create a simple one-page resource sheet with API docs link and example code",
+                "Test WiFi bandwidth and power outlet availability",
+                "Line up 2-3 mentors (1 mentor per 5-6 teams works for 4 hours)"
+              ]
+            },
+            {
+              category: "Day-of Logistics",
+              tips: [
+                "Arrive 30 minutes early to set up",
+                "Have a visible timer on screen showing time remaining",
+                "Create a 'Help Queue' system (physical or digital) for mentor support",
+                "Keep extra chargers and USB-C/Lightning cables on hand",
+                "Designate one person to handle tech issues",
+                "Post schedule prominently where everyone can see it",
+                "Have backup internet (mobile hotspot) just in case"
+              ]
+            },
+            {
+              category: "Keeping Energy High",
+              tips: [
+                "Have snacks and drinks available throughout",
+                "Play energetic background music during build time (not too loud)",
+                "Give a '1 hour left' and '15 minutes left' announcement",
+                "Walk around and check in with teams - engagement keeps energy up",
+                "At the 4 PM checkpoint, have each team share one sentence about their progress",
+                "Celebrate small wins - 'Oh cool!' goes a long way"
+              ]
+            },
+            {
+              category: "Communication Strategy",
+              tips: [
+                "Post key resources link at top of Discord/Slack channel",
+                "Use Discord/Slack for Q&A - encourage teams to help each other",
+                "Make verbal announcements for major milestones",
+                "Keep a FAQ running document that updates in real-time",
+                "Set expectations: 'Done is better than perfect'",
+                "Remind teams at 4:30 PM to start thinking about their demo"
+              ]
+            },
+            {
+              category: "Judging & Recognition",
+              tips: [
+                "Keep judging simple: Innovation (40%), Functionality (30%), Presentation (20%), Learning (10%)",
+                "Consider multiple award categories: 'Best Demo', 'Most Creative', 'Best First Project'",
+                "Everyone should get something - even small prizes matter",
+                "Focus feedback on what they learned, not what they didn't finish",
+                "Take photos of each team and their projects",
+                "Share all projects in Discord/Slack afterward so teams can try them"
+              ]
+            }
+          ];
+
+          const participationGuide = {
+            before: [
+              "Sign up and join the event Discord/Slack",
+              "Bring your laptop and charger",
+              "Optional: Look at sample projects to get ideas",
+              "Come ready to learn and have fun - no experience required!",
+              "Think about whether you want to work alone or with others"
+            ],
+            during: [
+              "Attend the kickoff workshop - it's only 30 minutes and super helpful!",
+              "Ask mentors questions early and often - they're here to help",
+              "Start simple! Get something working first, then add features",
+              "At the 4 PM checkpoint, share what you've done so far",
+              "By 4:30 PM, start thinking about your demo - what will you show?",
+              "Remember: Learning and trying is more important than finishing"
+            ],
+            presenting: [
+              "You'll have 2 minutes to demo + 1 minute for questions",
+              "Show your project working (even if it's basic!)",
+              "Explain one thing you learned",
+              "It's OK to mention what didn't work - everyone learns from challenges",
+              "Have fun with it - this is a celebration of learning!"
+            ]
+          };
+
+          return (
+            <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-50 p-6">
+              <div className="max-w-6xl mx-auto">
+                <div className="bg-white rounded-2xl shadow-xl p-8 mb-6">
+                  <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 mb-2">
+                    Vibe Code: AI Edition (4-Hour Sprint!)
+                  </h1>
+                  <p className="text-gray-600 text-lg">Fast-paced AI learning event - 4 hours of building, learning, and fun</p>
+                </div>
+
+                <div className="bg-white rounded-2xl shadow-lg p-2 mb-6 flex flex-wrap gap-2">
+                  {[
+                    { id: 'overview', label: 'Overview', icon: Users },
+                    { id: 'projects', label: 'Sample Projects', icon: Lightbulb },
+                    { id: 'schedule', label: 'Schedule', icon: Calendar },
+                    { id: 'management', label: 'Event Management', icon: Clock },
+                    { id: 'participation', label: 'How to Participate', icon: MessageSquare }
+                  ].map(tab => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all ${
+                        activeTab === tab.id
+                          ? 'bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-md'
+                          : 'text-gray-600 hover:bg-gray-100'
+                      }`}
+                    >
+                      <tab.icon />
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="bg-white rounded-2xl shadow-xl p-8">
+                  {activeTab === 'overview' && (
+                    <div className="space-y-6">
+                      <h2 className="text-3xl font-bold text-gray-800 mb-4">Event Overview</h2>
+                      
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div className="bg-gradient-to-br from-purple-100 to-purple-50 p-6 rounded-xl">
+                          <Calendar />
+                          <h3 className="font-bold text-lg mb-2 mt-2">Duration</h3>
+                          <p className="text-gray-700">4 hours (2 PM - 6 PM)</p>
+                        </div>
+                        <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-6 rounded-xl">
+                          <Users />
+                          <h3 className="font-bold text-lg mb-2 mt-2">Team Size</h3>
+                          <p className="text-gray-700">Solo or teams of 2-4</p>
+                        </div>
+                        <div className="bg-gradient-to-br from-indigo-100 to-indigo-50 p-6 rounded-xl">
+                          <Trophy />
+                          <h3 className="font-bold text-lg mb-2 mt-2">Focus</h3>
+                          <p className="text-gray-700">Quick builds & rapid learning</p>
+                        </div>
+                      </div>
+
+                      <div className="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-xl mt-6">
+                        <h3 className="font-bold text-xl mb-3 text-gray-800">What is a 4-Hour Vibe Code?</h3>
+                        <p className="text-gray-700 leading-relaxed mb-4">
+                          This is an afternoon sprint where students build quick AI projects and learn by doing. With only 4 hours, 
+                          the focus is on getting something working and learning the fundamentals - not perfection!
+                        </p>
+                        <h4 className="font-semibold mb-2">What Makes It Work:</h4>
+                        <ul className="space-y-2 text-gray-700">
+                          <li className="flex items-start gap-2">
+                            <span className="text-purple-600 font-bold">⚡</span>
+                            <span><strong>Fast pace:</strong> Quick intro, jump right into building</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-purple-600 font-bold">⚡</span>
+                            <span><strong>Focused scope:</strong> Simple projects you can actually finish</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-purple-600 font-bold">⚡</span>
+                            <span><strong>Learning first:</strong> It's about understanding AI, not winning</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-purple-600 font-bold">⚡</span>
+                            <span><strong>Low pressure:</strong> Everyone's in the same time crunch</span>
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div className="bg-yellow-50 border-2 border-yellow-300 p-5 rounded-xl">
+                        <h4 className="font-bold text-lg mb-2 flex items-center gap-2">
+                          <Clock />
+                          Time Management is Key
+                        </h4>
+                        <p className="text-gray-700">
+                          With only 2 hours of build time, start simple and iterate! Get a basic version working in the first hour, 
+                          then add features. It's better to have a simple working demo than an ambitious incomplete one.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === 'projects' && (
+                    <div className="space-y-6">
+                      <div className="mb-6">
+                        <h2 className="text-3xl font-bold text-gray-800 mb-2">Sample Project Ideas (4-Hour Scope)</h2>
+                        <p className="text-gray-600">These projects are sized for the 2-hour build window. Start simple!</p>
+                      </div>
+
+                      {sampleProjects.map(project => (
+                        <div key={project.id} className="border-2 border-gray-200 rounded-xl overflow-hidden hover:border-purple-300 transition-all">
+                          <div 
+                            className="p-6 cursor-pointer bg-gradient-to-r from-white to-gray-50"
+                            onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
+                          >
+                            <div className="flex items-start justify-between">
+                              <div className="flex-1">
+                                <div className="flex items-center gap-3 mb-2">
+                                  <h3 className="text-xl font-bold text-gray-800">{project.title}</h3>
+                                  <span className={`px-3 py-1 rounded-full text-sm font-semibold ${
+                                    project.difficulty === 'Beginner' ? 'bg-green-100 text-green-700' :
+                                    project.difficulty === 'Intermediate' ? 'bg-yellow-100 text-yellow-700' :
+                                    'bg-red-100 text-red-700'
+                                  }`}>
+                                    {project.difficulty}
+                                  </span>
+                                </div>
+                                <p className="text-gray-600">{project.description}</p>
+                              </div>
+                              {expandedProject === project.id ? <ChevronUp /> : <ChevronDown />}
+                            </div>
+                          </div>
+                          
+                          {expandedProject === project.id && (
+                            <div className="px-6 pb-6 space-y-4 bg-gray-50">
+                              <div>
+                                <h4 className="font-semibold text-gray-800 mb-2">Tech Stack:</h4>
+                                <div className="flex flex-wrap gap-2">
+                                  {project.techStack.map((tech, idx) => (
+                                    <span key={idx} className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
+                                      {tech}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                              <div>
+                                <h4 className="font-semibold text-gray-800 mb-2">Learning Goals:</h4>
+                                <ul className="space-y-1">
+                                  {project.learningGoals.map((goal, idx) => (
+                                    <li key={idx} className="text-gray-700 flex items-start gap-2">
+                                      <span className="text-purple-600">→</span>
+                                      {goal}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                              <div className="bg-green-50 border-2 border-green-200 p-4 rounded-lg">
+                                <h4 className="font-semibold text-green-900 mb-2">⚡ Quick Start Tip:</h4>
+                                <p className="text-gray-700 text-sm">{project.quickStart}</p>
+                              </div>
+                              <div className="pt-2 border-t border-gray-200">
+                                <span className="text-sm text-gray-600 flex items-center gap-1">
+                                  <Clock />
+                                  Estimated time: {project.estimatedTime}
+                                </span>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+
+                      <div className="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-xl mt-6">
+                        <h3 className="font-bold text-lg mb-3">Scope for Success!</h3>
+                        <p className="text-gray-700 mb-3">For a 4-hour event, your project should:</p>
+                        <ul className="space-y-2 text-gray-700">
+                          <li className="flex items-start gap-2">
+                            <span className="text-purple-600">✓</span>
+                            Have a single clear feature (not 5 features!)
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-purple-600">✓</span>
+                            Use simple UI - focus on functionality over design
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-purple-600">✓</span>
+                            Be testable quickly - you should see results in 30 minutes
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-purple-600">✓</span>
+                            Have a clear demo you can show in 2 minutes
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === 'schedule' && (
+                    <div className="space-y-4">
+                      <h2 className="text-3xl font-bold text-gray-800 mb-6">Event Schedule (2:00 PM - 6:00 PM)</h2>
+                      
+                      {schedule.map((item, idx) => (
+                        <div key={idx} className="flex gap-4 items-start border-l-4 border-purple-500 pl-4 py-3 hover:bg-purple-50 rounded-r-lg transition-all">
+                          <div className="min-w-[160px]">
+                            <span className="font-bold text-purple-600">{item.time}</span>
+                          </div>
+                          <div className="flex-1">
+                            <h3 className="font-bold text-gray-800 mb-1">{item.event}</h3>
+                            <p className="text-gray-600 text-sm">{item.description}</p>
+                          </div>
+                        </div>
+                      ))}
+
+                      <div className="bg-gradient-to-r from-yellow-50 to-orange-50 p-6 rounded-xl mt-6">
+                        <h3 className="font-bold text-lg mb-3 flex items-center gap-2">
+                          <Clock />
+                          Time Management Tips
+                        </h3>
+                        <ul className="space-y-2 text-gray-700">
+                          <li className="flex items-start gap-2">
+                            <span className="text-orange-600">•</span>
+                            The workshop is only 30 minutes - stay focused but interactive
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-orange-600">•</span>
+                            Teams should have a working basic version by 4 PM checkpoint
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-orange-600">•</span>
+                            Remind teams at 4:30 PM to start thinking about their demo
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-orange-600">•</span>
+                            Keep demos moving - use a timer and applaud between each one
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-orange-600">•</span>
+                            Build in 5-minute buffer before demos for tech setup
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div className="bg-blue-50 border-2 border-blue-300 p-5 rounded-xl">
+                        <h4 className="font-bold text-lg mb-2">Alternative: Evening Event</h4>
+                        <p className="text-gray-700 mb-2">This can also work as a 6:00 PM - 10:00 PM evening event!</p>
+                        <p className="text-sm text-gray-600">Just shift all times by 4 hours and consider adding a dinner break at 7:30-8:00 PM</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === 'management' && (
+                    <div className="space-y-6">
+                      <h2 className="text-3xl font-bold text-gray-800 mb-6">Event Management Guide</h2>
+                      
+                      {managementTips.map((section, idx) => (
+                        <div key={idx} className="border-2 border-gray-200 rounded-xl overflow-hidden">
+                          <div 
+                            className="p-5 bg-gradient-to-r from-purple-100 to-blue-100 cursor-pointer flex justify-between items-center"
+                            onClick={() => setExpandedSection(expandedSection === idx ? null : idx)}
+                          >
+                            <h3 className="font-bold text-xl text-gray-800">{section.category}</h3>
+                            {expandedSection === idx ? <ChevronUp /> : <ChevronDown />}
+                          </div>
+                          
+                          {expandedSection === idx && (
+                            <div className="p-6 space-y-3">
+                              {section.tips.map((tip, tipIdx) => (
+                                <div key={tipIdx} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                                  <span className="text-purple-600 font-bold mt-1">✓</span>
+                                  <p className="text-gray-700">{tip}</p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-xl mt-6">
+                        <h3 className="font-bold text-lg mb-3 text-green-900">What Makes a 4-Hour Event Successful?</h3>
+                        <ul className="space-y-2 text-gray-700">
+                          <li className="flex items-start gap-2">
+                            <span className="text-green-600">★</span>
+                            Clear time expectations - everyone knows it's a sprint
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-green-600">★</span>
+                            Mentors who actively circulate and help teams stay on track
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-green-600">★</span>
+                            Simple projects scoped for quick wins
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-green-600">★</span>
+                            High energy - keep things moving with music and encouragement
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-green-600">★</span>
+                            Celebrating participation over perfection
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === 'participation' && (
+                    <div className="space-y-6">
+                      <h2 className="text-3xl font-bold text-gray-800 mb-6">Student Participation Guide</h2>
+                      
+                      <div className="border-2 border-purple-300 bg-purple-50 rounded-xl p-6">
+                        <h3 className="font-bold text-xl mb-4 text-purple-900">Before the Event</h3>
+                        <div className="space-y-3">
+                          {participationGuide.before.map((item, idx) => (
+                            <div key={idx} className="flex items-start gap-3 bg-white p-4 rounded-lg">
+                              <span className="bg-purple-600 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm flex-shrink-0">
+                                {idx + 1}
+                              </span>
+                              <p className="text-gray-700">{item}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="border-2 border-blue-300 bg-blue-50 rounded-xl p-6">
+                        <h3 className="font-bold text-xl mb-4 text-blue-900">During the Event (Sprint Mode!)</h3>
+                        <div className="space-y-3">
+                          {participationGuide.during.map((item, idx) => (
+                            <div key={idx} className="flex items-start gap-3 bg-white p-4 rounded-lg">
+                              <span className="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm flex-shrink-0">
+                                {idx + 1}
+                              </span>
+                              <p className="text-gray-700">{item}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="border-2 border-green-300 bg-green-50 rounded-xl p-6">
+                        <h3 className="font-bold text-xl mb-4 text-green-900">Presenting Your Project (2 Minutes!)</h3>
+                        <div className="space-y-3">
+                          {participationGuide.presenting.map((item, idx) => (
+                            <div key={idx} className="flex items-start gap-3 bg-white p-4 rounded-lg">
+                              <span className="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm flex-shrink-0">
+                                {idx + 1}
+                              </span>
+                              <p className="text-gray-700">{item}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-xl border-2 border-red-200">
+                        <h3 className="font-bold text-lg mb-3 text-red-900">⏰ Time Crunch Survival Guide</h3>
+                        <ul className="space-y-2 text-gray-700">
+                          <li className="flex items-start gap-2">
+                            <span className="text-red-600">→</span>
+                            <span><strong>First 30 minutes:</strong> Get API working and see your first response</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-red-600">→</span>
+                            <span><strong>Hour 1:</strong> Build the simplest version that works</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-red-600">→</span>
+                            <span><strong>Hour 2:</strong> Add features OR improve what you have</span>
+                          </li>
+                          <li className="flex items-start gap-2">
+                            <span className="text-red-600">→</span>
+                            <span><strong>Last 15 min:</strong> Test your demo and have a backup plan</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl p-6 text-white text-center">
+                  <p className="font-semibold mb-2">🚀 Remember: It's a sprint, not a marathon!</p>
+                  <p className="text-purple-100">Focus on learning, have fun, and celebrate what you build in just 4 hours.</p>
+                </div>
+              </div>
+            </div>
+          );
+        };
+
+        ReactDOM.render(<VibeCodeManager />, document.getElementById('root'));
+    </script>
+</body>
+</html>
